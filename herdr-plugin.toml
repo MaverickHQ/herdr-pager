@@ -1,0 +1,38 @@
+# herdr-pager as a herdr plugin: https://herdr.dev/plugins
+# Install with: herdr plugin install MaverickHQ/herdr-pager
+#
+# It needs pager-bridge installed first (brew install maverickhq/tap/herdr-pager).
+# It only opens popups that run pager-bridge's status, doctor and setup. It never
+# approves, denies, sends keys to or interrupts an agent: verdicts stay on the
+# pager's buttons. It builds nothing and starts nothing when installed.
+
+id = "maverickhq.herdr-pager"
+name = "herdr-pager"
+version = "1.0.1"
+min_herdr_version = "0.7.4"
+description = "Check and set up herdr-pager, a desk pager for your herdr agents, from herdr"
+platforms = ["macos"]
+
+[[panes]]
+id = "status"
+title = "herdr-pager: status"
+placement = "popup"
+width = "80%"
+height = "60%"
+command = ["sh", "contrib/herdr/pager.sh", "status"]
+
+[[panes]]
+id = "doctor"
+title = "herdr-pager: doctor"
+placement = "popup"
+width = "80%"
+height = "80%"
+command = ["sh", "contrib/herdr/pager.sh", "doctor"]
+
+[[panes]]
+id = "setup"
+title = "herdr-pager: setup page"
+placement = "popup"
+width = "80%"
+height = "60%"
+command = ["sh", "contrib/herdr/pager.sh", "setup"]

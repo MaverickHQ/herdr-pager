@@ -177,6 +177,18 @@ The bridge finds its firmware beside it, in `share/herdr-pager/firmware/`, so ke
 
 Then ask Claude Code to check your pager. Its `herdr-pager` skill checks the install, runs `pager-bridge doctor --json` and explains each check that fails, opens the setup page for anything that needs you, and explains the pager's screens and codes. It never asks for a Wi-Fi password, and never pairs or revokes a pager itself: you do those on the page. There's no MCP server, so the agents the pager watches get no tool to revoke it.
 
+### Use it from herdr
+
+Install the bridge with Homebrew first, as above. Then, in herdr (0.7.4 or later):
+
+```sh
+herdr plugin install MaverickHQ/herdr-pager
+```
+
+It adds three popups, each running one of the bridge's commands: **status** (whether the bridge is listening, herdr's socket, the paired pagers and which are connected), **doctor** (the Mac's checks, and how to fix each one that fails) and **setup** (opens the setup page, until you press Ctrl-C). Open them with `herdr plugin pane open --plugin maverickhq.herdr-pager --entrypoint status` (or `doctor`, `setup`). If the bridge isn't installed, they say so and how to install it.
+
+The plugin never approves, denies, sends keys to or interrupts an agent: verdicts stay on the pager's buttons ([Safety](#safety)). Installing it builds nothing and starts nothing, and it stores nothing in its folder.
+
 ## Build from source
 
 You need what [Install](#install) lists, without Homebrew, and:
