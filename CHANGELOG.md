@@ -2,6 +2,12 @@
 
 All notable changes to herdr-pager are listed here. The pager's firmware and the bridge are versioned together, and each published version's entry is also its release notes.
 
+## Unreleased
+
+### Added
+
+- **A herdr plugin.** `herdr plugin install MaverickHQ/herdr-pager` (herdr 0.7.4 or later) adds popups for `pager-bridge status`, `doctor` and `setup`, from `herdr-plugin.toml` at the repository's root and `contrib/herdr/pager.sh`. It needs the bridge from Homebrew, builds and starts nothing when installed, and never approves, denies or sends keys: verdicts stay on the pager. With the topic `herdr-plugin`, it lists the repository on herdr's plugin marketplace.
+
 ## v1.0.1 (2026-11-08)
 
 The fixes from v1.0.0's whole-release review. Update the bridge and the pager together: `brew upgrade herdr-pager`, then Update in the setup page's Manage, which keeps the pairing.
